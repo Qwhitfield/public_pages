@@ -1,13 +1,19 @@
 /* AI Fixes funnel: shared config, source tracking, and Meta Pixel.
    ------------------------------------------------------------------
-   Flow: Meta ad (A or B) -> ai-ready-kit.html (Kit form, free 5 Fixes PDF)
-         -> 5-ai-fixes-thank-you.html ($9 offer) -> Kit checkout ($9, later $47)
+   Flow: Meta ad (np or smb) -> ai-ready-kit.html (systeme.io opt-in form,
+         fires Meta Lead on submit) -> systeme.io Tripwire Funnel:
+         $9 AI-Ready Business Kit order page (+ $7 order bump)
+         -> $47 Workflow Pack one-click upsell -> thank-you page.
+   The free guide is delivered by the systeme.io automation email.
 
-   Kit forms: each ad set loads its own Kit form (by uid), and a Kit rule
-   on each form adds the tag (meta-np / meta-smb). Organic visits with no
-   ?src= use the "default" form.
-   Still TODO: KIT_CHECKOUT, the Kit Commerce checkout link for the $9 kit.
    Ad links: ai-ready-kit.html?src=np  and  ai-ready-kit.html?src=smb
+   Per-ad-set lead counts come from Meta Ads Manager (systeme.io Free plan
+   has no room for source tags).
+
+   KIT_CHECKOUT: used only by the old 5-ai-fixes-thank-you.html page.
+   TODO: replace with the systeme.io $9 order page URL.
+   KIT_DOMAIN / KIT_FORM_UIDS: no longer used (Kit form replaced). Safe to delete
+   once the systeme.io form is live.
 */
 window.QAMW_FUNNEL = {
   META_PIXEL_ID: '1159245596503132',                       // Meta Pixel ID (number only)
