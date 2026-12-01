@@ -62,6 +62,57 @@
   .lp-fix-t { font-weight: 700; color: var(--ink); margin-top: 6px; line-height: 1.35; }
   .lp-about { display: grid; grid-template-columns: 160px 1fr; gap: 32px; align-items: center; }
   .lp-about img { width: 160px; height: 160px; object-fit: cover; filter: grayscale(0.15); }
+  /* Pain points */
+  .lp-pains { list-style: none; margin-top: 36px; display: grid; gap: 1px; background: var(--ink-line); border: 1px solid var(--ink-line); }
+  .lp-pains li { background: #fff; padding: 20px 22px 20px 62px; position: relative; color: var(--ink); font-size: 18px; line-height: 1.5; }
+  .lp-pains li::before { content: '✕'; position: absolute; left: 22px; top: 19px; width: 24px; height: 24px; border-radius: 50%; background: rgba(232,92,71,0.12); color: var(--red-ink); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .lp-pain-close { margin-top: 28px; font-size: 20px; color: var(--ink); font-weight: 500; }
+  /* Reframe + before / after */
+  .lp-big { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(40px, 5.5vw, 64px); line-height: 0.98; color: var(--white); margin-bottom: 20px; }
+  .lp-big em { font-style: normal; color: var(--accent); }
+  .lp-reframe p { max-width: 40em; margin-bottom: 14px; font-size: 18px; }
+  .lp-prompt { margin-top: 40px; font-family: 'DM Mono', monospace; font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  .lp-prompt strong { color: var(--white); font-weight: 500; }
+  .lp-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+  .lp-ba-card { border: 1px solid var(--border); background: var(--black); padding: 24px 24px 26px; }
+  .lp-ba-card.good { border-color: var(--accent); background: linear-gradient(160deg, rgba(140,82,255,0.14), rgba(140,82,255,0.02) 60%), var(--black); }
+  .lp-ba-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; display: inline-block; padding: 5px 10px; }
+  .lp-ba-card.bad .lp-ba-tag { color: var(--red); background: rgba(232,92,71,0.1); }
+  .lp-ba-card.good .lp-ba-tag { color: var(--green); background: rgba(71,196,126,0.1); }
+  .lp-ba-card p { font-size: 16px; line-height: 1.65; }
+  .lp-ba-card.bad p { color: var(--muted); }
+  .lp-ba-card.good p { color: var(--white); }
+  .lp-ba-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .lp-ba-note strong { color: var(--body); }
+  /* For / not for */
+  .lp-fit { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .lp-fit > div { border: 1px solid var(--border); padding: 26px 26px 22px; background: var(--raised); }
+  .lp-fit h3 { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; font-weight: 500; }
+  .lp-fit .yes h3 { color: var(--green); }
+  .lp-fit .no h3 { color: var(--muted); }
+  .lp-fit ul { list-style: none; }
+  .lp-fit li { padding: 8px 0 8px 26px; position: relative; color: var(--body); line-height: 1.5; }
+  .lp-fit .yes li::before { content: '✓'; position: absolute; left: 0; color: var(--green); }
+  .lp-fit .no li::before { content: '–'; position: absolute; left: 2px; color: var(--muted); }
+  /* Final CTA */
+  .lp-final { padding: 80px 0 88px; background: radial-gradient(120% 90% at 50% 0%, rgba(140,82,255,0.22), transparent 65%), var(--black); border-top: 1px solid var(--border); }
+  .lp-yes { font-size: 17px; padding: 20px 34px; box-shadow: 0 10px 40px rgba(140,82,255,0.35); }
+  .lp-yes:hover { transform: translateY(-2px); }
+  /* FAQ */
+  .lp-faq { margin-top: 28px; border-top: 1px solid var(--ink-line); }
+  .lp-faq details { border-bottom: 1px solid var(--ink-line); padding: 18px 0; }
+  .lp-faq summary { cursor: pointer; list-style: none; font-weight: 700; color: var(--ink); font-size: 18px; display: flex; justify-content: space-between; gap: 16px; }
+  .lp-faq summary::-webkit-details-marker { display: none; }
+  .lp-faq summary::after { content: '+'; color: var(--accent-ink); font-size: 22px; line-height: 1; }
+  .lp-faq details[open] summary::after { content: '–'; }
+  .lp-faq p { margin-top: 10px; color: var(--ink-body); font-size: 17px; line-height: 1.6; }
+  .lp-flash { animation: lpflash 1.4s ease; }
+  @keyframes lpflash { 0%,100% { box-shadow: 0 0 0 0 rgba(140,82,255,0); } 30% { box-shadow: 0 0 0 6px rgba(140,82,255,0.55); } }
+  @media (max-width: 860px) {
+    .lp-ba, .lp-fit { grid-template-columns: 1fr; }
+    .lp-yes { display: block; padding: 18px 20px; }
+    .lp-pains li { font-size: 17px; }
+  }
   .lp-mini-footer { padding: 28px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   .lp-mini-footer a { color: var(--muted); }
   @media (max-width: 860px) {
@@ -111,6 +162,46 @@
   </div>
 </section>
 
+<!-- PAIN POINTS -->
+<section class="surface-light">
+  <div class="container-narrow">
+    <div class="section-label">Sound familiar?</div>
+    <h2 data-v="pain-h2">You were promised AI would save you hours. Instead you're rewriting everything it gives you.</h2>
+    <ul class="lp-pains" data-v="pains">
+      <li>You ask AI for a client email and get something that could be for any business on the planet.</li>
+      <li>You rewrite it yourself, so it didn't actually save you any time.</li>
+      <li>You've tried longer prompts, prompt packs, maybe another tool. Same generic result.</li>
+      <li>The info AI would need lives in a CRM nobody updates, a spreadsheet, and two people's inboxes.</li>
+      <li>Your team uses AI three different ways, and nobody's sure what's okay to paste in.</li>
+    </ul>
+    <p class="lp-pain-close">If you nodded at two or more of these, the problem isn't you. And it isn't the tool.</p>
+  </div>
+</section>
+
+<!-- REFRAME + BEFORE / AFTER -->
+<section class="surface-raised">
+  <div class="container">
+    <div class="lp-reframe">
+      <div class="section-label">What's actually going on</div>
+      <div class="lp-big">AI isn't failing. <em>It has nothing to work with.</em></div>
+      <p>Your offers live in your head. Your client history lives in a CRM nobody updates. Your process lives in two people's inboxes. AI can't use what it can't see, so it guesses. And guesses sound generic.</p>
+      <p>Better prompts help a little. A better setup helps every single time you open the tool. Here's the same request, asked two ways:</p>
+    </div>
+    <div class="lp-prompt" data-v="ba-prompt">The ask: <strong>"Write a follow-up to a lead who asked about pricing."</strong></div>
+    <div class="lp-ba">
+      <div class="lp-ba-card bad">
+        <span class="lp-ba-tag">Blank chat</span>
+        <p data-v="ba-bad">Hi [Name], thank you so much for reaching out about our pricing! We offer a range of flexible solutions tailored to meet your unique needs. I'd love to schedule a call to discuss how we can help you achieve your goals. Best regards</p>
+      </div>
+      <div class="lp-ba-card good">
+        <span class="lp-ba-tag">With a business brain loaded</span>
+        <p data-v="ba-good">Hi Dana, most of our heat pump installs in King County land between $12K and $22K. Where you fall depends on square footage and whether we're replacing oil heat, which it sounds like we are. I can come out Thursday or Friday and give you a real number. Which works? Talk soon, Marcus</p>
+      </div>
+    </div>
+    <p class="lp-ba-note"><strong>Same tool. Same prompt.</strong> The only difference is one page of setup, and that's Fix 1 in the guide.</p>
+  </div>
+</section>
+
 <!-- THE FIXES -->
 <section class="surface-light">
   <div class="container">
@@ -127,8 +218,34 @@
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- FOR / NOT FOR -->
 <section>
+  <div class="container">
+    <div class="section-label">Is this for you?</div>
+    <h2>Built for small teams without a data department.</h2>
+    <div class="lp-fit">
+      <div class="yes">
+        <h3>This is for you if</h3>
+        <ul data-v="fit-yes">
+          <li>You run or lead a team of about 2 to 50 people</li>
+          <li>You already pay for ChatGPT, Claude, Copilot, or Gemini (or you're about to)</li>
+          <li>There's no data or IT person whose job it is to set this up</li>
+          <li>You want AI to sound like you, not like a press release</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>Skip it if</h3>
+        <ul>
+          <li>You're looking for a list of magic prompts. This is about setup, not wording.</li>
+          <li>You have an in-house team that's already connected AI to your systems</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="surface-raised">
   <div class="container-narrow">
     <div class="lp-about">
       <img src="/Quinita-Headshot-2.jpg" alt="Quinita Whitfield" width="160" height="160">
@@ -136,9 +253,35 @@
         <div class="section-label">Who wrote this</div>
         <h2 style="margin-bottom:14px">I audit small business tech stacks.</h2>
         <p data-v="about">I'm Quinita Whitfield, a systems and data consultant with 14+ years of enterprise experience, now working with small businesses, startups, and nonprofits. The most common reason AI flops for my clients isn't the tool. It's that the business information AI needs is scattered across six tools and a few people's heads. This guide is the setup I walk clients through first.</p>
-        <p style="margin-top:18px"><a href="#get" class="btn-primary">Get the free guide →</a></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- FAQ: answers the questions people scroll down with -->
+<section class="surface-light">
+  <div class="container-narrow">
+    <div class="section-label">Questions</div>
+    <h2>Before you grab it</h2>
+    <div class="lp-faq">
+      <details open><summary>Is it really free?</summary><p>Yes. Enter your email and the PDF is yours, with a download link on the next page and a copy in your inbox. No card, no trial.</p></details>
+      <details><summary>Which AI tool does it work with?</summary><p>Whichever one you already pay for. Every fix works in ChatGPT, Claude, Copilot, and Gemini, with setup notes for each.</p></details>
+      <details><summary>I'm not technical. Can I actually do this?</summary><p>Yes. There's no code and nothing to install. If you can write an email, you can do all five fixes. Fixes 1 and 2 take under an hour.</p></details>
+      <details><summary>Does it work for nonprofits?</summary><p>It was written for both. Every fix has a business example and a nonprofit example side by side, covering grant drafts, donor emails, and board notes.</p></details>
+      <details><summary>Is it safe to put my business info into AI?</summary><p>Fix 5 covers exactly that: what never goes into AI tools, and the one setting to check so your data isn't used for training.</p></details>
+      <details><summary>What happens after I sign up?</summary><p>You get the guide and a few short emails from me about systems, data, and AI for small teams. If one isn't useful, unsubscribe in one click.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA: the "yes" that sends them back up to the email form -->
+<section class="lp-final">
+  <div class="container-narrow" style="text-align:center">
+    <div class="lp-kicker">Free · 10-minute read · One afternoon to set up</div>
+    <div class="lp-big" data-v="final-h">Ready for AI that <em>sounds like your business?</em></div>
+    <p class="lp-sub" style="margin:0 auto 30px">Your questions are answered. The only thing left is one afternoon.</p>
+    <a href="#get" class="btn-primary lp-yes js-to-form">Yes, send me the free guide ↑</a>
+    <p class="lp-fine" style="margin-top:16px">Takes you straight to the sign-up box. It's free.</p>
   </div>
 </section>
 
@@ -155,17 +298,51 @@
       kicker: 'Free guide · For nonprofit leaders',
       title: 'AI keeps giving you generic grant drafts. <em>Here\'s why.</em>',
       sub: 'It\'s not your prompts. It\'s the setup behind them. Get 5 fixes that make AI actually know your programs, your donors, and your voice. Built for executive directors, development directors, and grants managers without a data team.',
-      'fixes-h2': 'Five fixes. One afternoon. Better grant drafts.'
+      'fixes-h2': 'Five fixes. One afternoon. Better grant drafts.',
+      'pain-h2': 'You were promised AI would save you hours. Instead you\'re rewriting every grant draft it gives you.',
+      pains: '<li>You ask AI for a grant section and get language any nonprofit could submit.</li>' +
+        '<li>Donor thank-yous come back sounding like a form letter, so you rewrite them yourself.</li>' +
+        '<li>Your program numbers live in a spreadsheet, a CRM nobody updates, and last year\'s report.</li>' +
+        '<li>You\'ve tried better prompts. The drafts still don\'t sound like your organization.</li>' +
+        '<li>Staff use AI differently, and nobody\'s sure what participant info is safe to paste in.</li>',
+      'ba-prompt': 'The ask: <strong>"Write a thank-you to a first-time donor who gave $50."</strong>',
+      'ba-bad': 'Dear Donor, thank you so much for your generous gift! Your support makes a real difference in the lives of those we serve. Together, we can build a brighter future for our community. With gratitude',
+      'ba-good': 'Hi Ms. Reyes, your $50 covers a month of books for one second grader in our after-school reading program at Emerson Elementary. Last spring, 4 out of 5 kids in that group moved up a reading level. I\'ll send you a short update in March so you can see where your gift went. Warmly, Tasha',
+      'fit-yes': '<li>You lead a small nonprofit, usually without a data or development ops team</li>' +
+        '<li>You write grants, donor emails, and board updates, and AI drafts aren\'t landing</li>' +
+        '<li>You already use ChatGPT, Claude, Copilot, or Gemini (or you\'re about to)</li>' +
+        '<li>You want AI to sound like your organization, not like a brochure</li>',
+      'final-h': 'Ready for grant drafts that <em>sound like your organization?</em>'
     },
     smb: {
       kicker: 'Free guide · For founders &amp; small business owners',
       title: 'Your data lives in six tools. <em>AI can\'t see any of it.</em>',
-      sub: 'That\'s why it gives you generic answers. Before you buy another AI tool, get 5 fixes that make ChatGPT, Claude, Copilot, or Gemini actually know your business.'
+      sub: 'That\'s why it gives you generic answers. Before you buy another AI tool, get 5 fixes that make ChatGPT, Claude, Copilot, or Gemini actually know your business.',
+      pains: '<li>You ask AI for a proposal and get something any competitor could send.</li>' +
+        '<li>Client info lives in six tools, and none of them talk to each other.</li>' +
+        '<li>You keep buying AI tools hoping the next one finally gets it.</li>' +
+        '<li>Every answer needs a rewrite, so AI isn\'t actually saving you hours.</li>' +
+        '<li>How work actually moves lives in your head, not anywhere AI can read.</li>'
     }
   };
   var v = COPY[C.variant];
   if (v) Object.keys(v).forEach(function (k) {
     document.querySelectorAll('[data-v="' + k + '"]').forEach(function (el) { el.innerHTML = v[k]; });
+  });
+
+  // Bottom "Yes" buttons: scroll back up to the form and put the cursor in the email box
+  document.querySelectorAll('.js-to-form').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var card = document.getElementById('get');
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('lp-flash'); void card.offsetWidth; card.classList.add('lp-flash');
+      setTimeout(function () {
+        var input = card.querySelector('#optin-first, input[type="email"]');
+        if (input) input.focus({ preventScroll: true });
+      }, 600);
+      gtag('event', 'cta_yes_click', { lead_source: C.source });
+    });
   });
 
   // systeme.io opt-in: count the lead in Meta + GA, then submit.
