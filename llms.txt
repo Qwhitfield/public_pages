@@ -2,13 +2,15 @@
 
 > Seattle-based, Black-owned and women-owned systems consulting firm for
 > owner-operated small and mid-sized businesses ($1M+ revenue) and nonprofits.
-> We find where operations are losing time and money (disconnected tools,
-> manual work, untrustworthy reporting) and deliver a prioritized plan to fix it.
+> We help teams make better use of their data, technology, and AI in three ways:
+> consulting (done for you), training (done with you), and free resources (do it yourself).
+> Systems before AI, strategy before software.
 > Founded and led by Quinita Whitfield, with 14+ years of enterprise data,
 > reporting, and systems experience (Power BI, SAP, Tableau, CRM architecture
 > and automation).
 
-## Flagship offer: Revenue Leak & Systems Audit
+## Flagship consulting offer: Systems & Workflow Review (Revenue Leak & Systems Audit)
+- Page: https://www.qamwconsulting.com/systems-workflow-review.html
 - Flat fee: $5,000
 - Timeline: 2 weeks
 - Fee is credited 100% toward implementation or a Fractional COO retainer
@@ -54,7 +56,8 @@ Based in Seattle, Washington. Remote for organizations across the U.S. and North
 - Free Skill Gap Finder (90-second quiz that matches small businesses and nonprofits to the Claude skills that fit their tech stack): https://www.qamwconsulting.com/skill-gap-finder.html
 
 ## Key pages
-- Home / Systems Audit: https://www.qamwconsulting.com/
+- Home: https://www.qamwconsulting.com/
+- Systems & Workflow Review (Systems Audit): https://www.qamwconsulting.com/systems-workflow-review.html
 - About: https://www.qamwconsulting.com/about.html
 - AI Readiness Consulting: https://www.qamwconsulting.com/ai-readiness-consulting.html
 - Data Strategy Consulting: https://www.qamwconsulting.com/data-strategy-consulting.html
@@ -66,6 +69,14 @@ Based in Seattle, Washington. Remote for organizations across the U.S. and North
 - Nonprofit Technical Support: https://www.qamwconsulting.com/nonprofit-technical-support.html
 - Nonprofit Claude Workshop: https://www.qamwconsulting.com/nonprofit-ai-training/workshop-landing.html
 - Nonprofit AI Cohort: https://www.qamwconsulting.com/nonprofit-ai-training/cohort-offer.html
+
+## Free resources
+- 5 Fixes to Make AI Actually Know Your Business (free guide): https://www.qamwconsulting.com/ai-ready-kit.html
+- Skill Gap Finder: https://www.qamwconsulting.com/skill-gap-finder.html
+- Systems Gap Checklist: https://www.qamwconsulting.com/systems-gap-checklist.html
+- Which Claude Skills Fit You?: https://www.qamwconsulting.com/claude-small-business-skills.html
+- Claude + Your Tech Stack: https://www.qamwconsulting.com/claude-tech-stack-guide.html
+- AI Clarity for Nonprofits (Skool community): https://www.skool.com/ai-clarity-for-nonprofits-1475
 
 ## Founder
 Quinita Whitfield, Business Intelligence and Systems Consultant.
