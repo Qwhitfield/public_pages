@@ -43,11 +43,21 @@
   .ty-offer ul { margin: 14px 0 0 20px; color: var(--ink-body); }
   .ty-offer ul strong { color: var(--ink); }
   .ty-offer li { margin-bottom: 6px; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ink-line); border: 1px solid var(--ink-line); margin-top: 32px; }
+  .ba-col { background: #fff; padding: 24px 24px 26px; }
+  .ba-after { background: #f6f3ff; }
+  .ba-tag { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-body); margin-bottom: 8px; }
+  .ba-after .ba-tag { color: var(--accent-ink); }
+  .ba-ask { font-size: 13px; color: var(--ink-body); margin-bottom: 12px; }
+  .ba-col p { color: var(--ink); font-size: 16px; line-height: 1.55; }
+  .ba-before p { color: var(--ink-body); }
+  .ba-note { font-size: 13px; color: var(--ink-body); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--ink-line); }
+  .ba-src { font-size: 12px; color: var(--ink-body); margin-top: 10px; }
   .webinar { display: none; }
   .webinar.show { display: block; }
   .lp-mini-footer { padding: 28px 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
   .lp-mini-footer a { color: var(--muted); }
-  @media (max-width: 860px) { .ty-offer { grid-template-columns: 1fr; gap: 24px; } .ty-hero { padding: 48px 0 48px; } }
+  @media (max-width: 860px) { .ba { grid-template-columns: 1fr; } .ty-offer { grid-template-columns: 1fr; gap: 24px; } .ty-hero { padding: 48px 0 48px; } }
 </style>
 </head>
 <body>
@@ -70,22 +80,40 @@
 
 <section class="surface-light" id="kit">
   <div class="container">
-    <div class="ty-offer">
+    <div class="section-label">Next step · The fill-in version</div>
+    <h2>The guide shows you what AI is missing. This kit fills it in for you.</h2>
+    <p class="section-sub">Paste one prompt into ChatGPT, Claude, Gemini, or Copilot. It interviews you for about 20 minutes and writes a one-page "business brain." Save it once, and your drafts start sounding like you.</p>
+
+    <div class="ba">
+      <div class="ba-col ba-before">
+        <div class="ba-tag">Without the brain</div>
+        <div class="ba-ask">Same request: "Reply to this lead asking about bookkeeping."</div>
+        <p>"Thank you for reaching out! We'd be happy to help with your bookkeeping needs. Our team offers a comprehensive range of services tailored to businesses like yours. Please let us know a convenient time to connect so we can discuss how we can support your goals."</p>
+        <div class="ba-note">Could be any business on the planet. No prices, no next step, not your voice.</div>
+      </div>
+      <div class="ba-col ba-after">
+        <div class="ba-tag">With the brain</div>
+        <div class="ba-ask">Same request, same AI, plus the one-page brain.</div>
+        <p>"Hi Marcus, thanks for reaching out. Being a few months behind is really common, and it's fixable. For a salon your size, monthly bookkeeping runs $450 to $650, and catching up the back months is a flat $1,500. Want to grab 20 minutes Thursday or Friday so I can see where your QuickBooks stands? Talk soon, Dana"</p>
+        <div class="ba-note">Real prices, the right client, her sign-off, one clear next step.</div>
+      </div>
+    </div>
+    <p class="ba-src">Example uses the kit's sample business, Northline Bookkeeping, and prompt P02.</p>
+
+    <div class="ty-offer" style="margin-top:40px">
       <div>
-        <div class="section-label">Next step · Want the shortcut?</div>
-        <h2>Do Fix 1 and Fix 2 tonight, not someday.</h2>
-        <p class="section-sub" style="margin-bottom:0">The AI-Ready Business Kit does the heavy lifting for you, so AI sounds like your business in about 30 minutes.</p>
+        <h3 style="color:var(--ink);margin-bottom:6px">What's in the kit</h3>
         <ul>
-          <li><strong>Business brain template:</strong> your offers or programs, who you serve, how you sound, and how work moves</li>
-          <li><strong>"Interview me" prompt:</strong> AI asks you the questions and writes your brain for you</li>
-          <li><strong>A finished example</strong> so you can see what good looks like</li>
-          <li><strong>12 copy-and-paste prompts</strong> for emails, proposals and grants, meeting notes, weekly reports, and process cleanup</li>
-          <li><strong>Setup steps</strong> for Claude, ChatGPT, Gemini, and Copilot</li>
+          <li><strong>The "interview me" prompt:</strong> AI asks you 8 sections of questions and writes your brain. Answer out loud on your phone if that's faster.</li>
+          <li><strong>The fill-in template:</strong> 8 sections (what you do, who you serve, how you sound, how work moves, tools, numbers, rules for AI, this quarter's priorities), if you'd rather type it yourself</li>
+          <li><strong>A finished example brain</strong> so you can see the level of detail that works, plus a nonprofit version note</li>
+          <li><strong>Where to save it</strong> in Claude, ChatGPT, Gemini, and Copilot so AI has it every time you ask</li>
+          <li><strong>12 copy-and-paste prompts</strong> that use your brain: client and donor replies, meeting follow-ups, grant and proposal sections, weekly reports, and more</li>
         </ul>
       </div>
       <div>
         <div class="ty-price">$9<small>one-time</small></div>
-        <p style="color:var(--ink-body);margin:8px 0 20px">10-page PDF, delivered instantly by email. Works for small businesses, startups, and nonprofits.</p>
+        <p style="color:var(--ink-body);margin:8px 0 20px">10-page PDF. About 30 minutes from download to your first on-brand draft. Instant download after checkout. Works for small businesses, startups, and nonprofits.</p>
         <a href="#" id="kit-buy" class="btn-primary">Get the kit for $9 →</a>
       </div>
     </div>
