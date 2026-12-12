@@ -87,7 +87,7 @@
   /* three paths */
   .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border: 1px solid var(--border); }
   .path { background: var(--off-black); padding: 40px 32px 36px; display: flex; flex-direction: column; text-decoration: none; position: relative; transition: background 0.2s; }
-  .path::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); transition: width 0.3s; }
+  .path::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent-fill); transition: width 0.3s; }
   .path:hover { background: var(--raised); }
   .path:hover::after { width: 100%; }
   .path-mode { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
@@ -129,7 +129,7 @@
   .offers.two { grid-template-columns: repeat(2, 1fr); }
 
   /* featured resource */
-  #featured { background: var(--accent); padding: 72px 0; }
+  #featured { background: var(--accent-fill); padding: 72px 0; }
   .featured-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
   #featured .section-label { color: #fff; opacity: 0.85; }
   #featured h2 { color: #fff; margin-bottom: 14px; }
@@ -153,8 +153,10 @@
     .path { padding: 32px 24px; }
   }
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- SKILL GAP BANNER -->
 <div class="event-banner">
@@ -179,6 +181,7 @@
 </nav>
 
 <!-- HERO -->
+<main id="main" tabindex="-1">
 <section id="hero">
   <div class="container">
     <div class="hero-eyebrow fade-up">Data Strategy · Systems · AI</div>
@@ -437,6 +440,8 @@
 </section>
 
 <!-- FOOTER -->
+</main>
+
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -479,5 +484,6 @@
 </footer>
 
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

@@ -29,8 +29,8 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --black: #0a0a0a; --off-black: #111111; --dark: #1a1a1a; --mid: #2a2a2a;
-    --border: #2f2f2f; --muted: #666; --body: #b8b8b8; --white: #f2f0eb;
-    --accent: #8c52ff; --accent-dim: #7340d4; --accent-soft: rgba(140,82,255,0.1);
+    --border: #2f2f2f; --muted: #999; --body: #b8b8b8; --white: #f2f0eb;
+    --accent: #9a66ff; --accent-fill: #7a3ce8; --accent-dim: #7340d4; --accent-soft: rgba(140,82,255,0.1);
     --green: #47c47e; --red: #e85c47;
   }
   html { scroll-behavior: smooth; }
@@ -46,16 +46,16 @@
   .nav-links { display: flex; gap: 28px; list-style: none; }
   .nav-links a { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
   .nav-links a:hover { color: var(--white); }
-  .nav-cta { background: var(--accent); color: var(--white); font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-decoration: none; padding: 10px 20px; transition: background 0.2s; }
+  .nav-cta { background: var(--accent-fill); color: var(--white); font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-decoration: none; padding: 10px 20px; transition: background 0.2s; }
   .nav-cta:hover { background: var(--accent-dim); }
 
   .breadcrumb { border-bottom: 1px solid var(--border); padding: 12px 24px; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); }
-  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   .breadcrumb a:hover { text-decoration: underline; }
 
   .page-header { padding: 72px 0 56px; border-bottom: 1px solid var(--border); }
   .page-kicker { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
-  .page-kicker::after { content: ''; display: block; width: 48px; height: 1px; background: var(--accent); }
+  .page-kicker::after { content: ''; display: block; width: 48px; height: 1px; background: var(--accent-fill); }
   .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 88px); line-height: 0.93; letter-spacing: 0.01em; color: var(--white); margin-bottom: 24px; }
   .page-title em { font-style: normal; color: var(--accent); }
   .page-subtitle { font-size: 18px; font-weight: 300; color: var(--body); max-width: 560px; }
@@ -88,7 +88,7 @@
   .bio-link { display: inline-block; margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
   .bio-link:hover { text-decoration: underline; }
 
-  .btn-primary { background: var(--accent); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.03em; text-decoration: none; padding: 18px 36px; display: inline-block; transition: background 0.2s, transform 0.15s; position: relative; }
+  .btn-primary { background: var(--accent-fill); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.03em; text-decoration: none; padding: 18px 36px; display: inline-block; transition: background 0.2s, transform 0.15s; position: relative; }
   .btn-primary::after { content: ''; position: absolute; bottom: -4px; right: -4px; width: 100%; height: 100%; border: 1px solid var(--accent); transition: transform 0.2s; }
   .btn-primary:hover { background: var(--accent-dim); transform: translate(-2px, -2px); }
   .btn-primary:hover::after { transform: translate(4px, 4px); }
@@ -111,13 +111,13 @@
   #gate.unlocking { opacity: 0; pointer-events: none; }
   #gate-inner { max-width: 480px; width: 100%; }
   .gate-kicker { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-  .gate-kicker::after { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+  .gate-kicker::after { content: ''; display: block; width: 32px; height: 1px; background: var(--accent-fill); }
   .gate-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 8vw, 64px); line-height: 0.95; color: var(--white); margin-bottom: 16px; }
   .gate-title em { font-style: normal; color: var(--accent); }
   .gate-subtitle { font-size: 15px; font-weight: 300; color: var(--body); line-height: 1.6; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
   .gate-privacy { margin-top: 16px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: var(--muted); text-align: center; }
 
-  .gate-btn { display: block; width: 100%; background: var(--accent); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.03em; border: none; padding: 18px 28px; cursor: pointer; position: relative; transition: background 0.2s, transform 0.15s; text-align: center; }
+  .gate-btn { display: block; width: 100%; background: var(--accent-fill); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: 0.03em; border: none; padding: 18px 28px; cursor: pointer; position: relative; transition: background 0.2s, transform 0.15s; text-align: center; }
   .gate-btn::after { content: ''; position: absolute; bottom: -4px; right: -4px; width: 100%; height: 100%; border: 1px solid var(--accent); transition: transform 0.2s; }
   .gate-btn:hover { background: var(--accent-dim); transform: translate(-2px, -2px); }
   .gate-btn:hover::after { transform: translate(4px, 4px); }
@@ -163,14 +163,16 @@
   }
 }
 </script>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- EMAIL GATE -->
-<div id="gate">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
   <div id="gate-inner">
     <div class="gate-kicker">Free Resource</div>
-    <div class="gate-title">Get the <em>AI Search</em><br>Cheatsheet</div>
+    <div class="gate-title" id="gate-title">Get the <em>AI Search</em><br>Cheatsheet</div>
     <p class="gate-subtitle">Enter your email for instant access to the 1-page guide helping businesses get found, trusted, and recommended by AI search.</p>
     <button class="gate-btn" id="gate-btn">Get Instant Access →</button>
     <p class="gate-privacy">No spam. Unsubscribe anytime.</p>
@@ -186,7 +188,18 @@
   }
   document.body.style.overflow = 'hidden';
 
+  // Keep keyboard and screen reader users inside the gate until it's unlocked.
+  var hidden = [];
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.body.contains(gate)) return;
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el !== gate && el.tagName !== 'SCRIPT' && !el.inert) { el.inert = true; hidden.push(el); }
+    });
+    document.getElementById('gate-btn').focus();
+  });
+
   function unlock() {
+    hidden.forEach(function (el) { el.inert = false; });
     localStorage.setItem('qamw_cheatsheet_unlocked', '1');
     gate.classList.add('unlocking');
     document.body.style.overflow = '';
@@ -223,6 +236,7 @@
   <a href="/index.html">QAMW Consulting</a> &nbsp;/&nbsp; Free Resources &nbsp;/&nbsp; AI Search Cheatsheet
 </div>
 
+<main id="main" tabindex="-1">
 <header class="page-header">
   <div class="container">
     <div class="page-kicker">Free Resource</div>
@@ -313,6 +327,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <a class="nav-logo" href="/index.html" style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.08em;color:var(--white);">QAMW<span style="color:var(--accent)">.</span></a>
   <div class="footer-links">
@@ -325,5 +341,6 @@
 </footer>
 
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

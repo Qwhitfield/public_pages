@@ -19,7 +19,7 @@
     --bg-dark:#0F0D12;
     --bg-mid:#1A1720;
     --bg-raised:#221E29;
-    --accent:#8C52FF;
+    --accent:#9a66ff; --accent-fill: #7a3ce8;
     --accent-lt:#A370FF;
     --line:#2E2936;
     --text-primary:#F4F1F8;
@@ -42,7 +42,7 @@
   .quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 10px;border-radius:4px;border:1px solid var(--accent);font-weight:700;font-size:.95rem;text-align:center;line-height:1.2;transition:background .15s,border-color .15s}
   .quick a small{font-weight:400;font-size:.78rem;color:var(--text-muted)}
   .quick svg{width:22px;height:22px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .quick .save{background:var(--accent);color:#fff}
+  .quick .save{background:var(--accent-fill);color:#fff}
   .quick .save small{color:rgba(255,255,255,.85)}
   .quick .save svg{stroke:#fff}
   .quick .save:hover{background:var(--accent-lt);border-color:var(--accent-lt)}
@@ -63,7 +63,7 @@
   .label{flex:1}
   .chev{flex:0 0 auto;width:20px;height:20px;stroke:var(--text-muted);fill:none;stroke-width:2;transition:transform .2s}
   details[open] .chev{transform:rotate(180deg);stroke:var(--accent-lt)}
-  details[open] summary{background:var(--accent);color:#fff}
+  details[open] summary{background:var(--accent-fill);color:#fff}
   details[open] summary .num{color:#fff}
   details[open] summary .chev{stroke:#fff}
 
@@ -74,7 +74,7 @@
   .link strong{display:block;font-weight:600;font-size:.97rem}
   .link span{display:block;font-size:.83rem;color:var(--text-muted);margin-top:2px}
   .link .go{flex:0 0 auto;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.2rem;color:var(--accent-lt)}
-  .link.primary{background:var(--accent);border-color:var(--accent)}
+  .link.primary{background:var(--accent-fill);border-color:var(--accent)}
   .link.primary span{color:rgba(255,255,255,.85)}
   .link.primary .go{color:#fff}
   .link.primary:hover{background:var(--accent-lt);border-color:var(--accent-lt)}
@@ -84,7 +84,7 @@
   .icons a{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;transition:border-color .15s}
   .icons a:hover{border-color:var(--accent-lt)}
   .icons svg{width:20px;height:20px;stroke:var(--accent-lt);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  footer{text-align:center;margin-top:28px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:#6E6878}
+  footer{text-align:center;margin-top:28px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;color:#9a91a8}
   footer img{width:36px;height:36px;border-radius:50%;background:#fff;margin:0 auto 10px;display:block}
 
   /* ---------- SHARE / QR (kept from EnBizCard) ---------- */
@@ -100,11 +100,13 @@
   #qr svg{display:block;width:100%;height:auto}
   .qr-card h2{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin:16px 0 4px}
   .qr-card p{margin:0;font-size:.9rem;color:#5C566A}
-  .qr-card .copy{margin-top:16px;width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
+  .qr-card .copy{margin-top:16px;width:100%;padding:13px;background:var(--accent-fill);color:#fff;border:none;border-radius:4px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
-<main class="page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1" class="page">
   <div class="top-actions">
     <button id="shareBtn" aria-label="Share this page"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     <button id="qrBtn" aria-label="Show QR code"><svg viewBox="0 0 24 24"><path d="M4 4h5v5H4zM15 4h5v5h-5zM4 15h5v5H4zM15 15h2v2h-2zM19 15h1M15 19h5M19 17v3"/></svg></button>
@@ -235,5 +237,6 @@
     });
   })();
 </script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

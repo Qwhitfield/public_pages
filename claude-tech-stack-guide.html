@@ -31,7 +31,7 @@
   --bg-card:#1d1826;
   --bg-light:#f4f2f8;
   --paper:#ffffff;
-  --accent:#8C52FF;
+  --accent:#9a66ff; --accent-fill: #7a3ce8;
   --accent-lt:#A370FF;
   --accent-ink:#6B3FD1;
   --accent-dim:rgba(140,82,255,.28);
@@ -84,7 +84,7 @@ ul.dots li::marker{color:var(--accent)}
 .cover .lede{color:var(--text-muted);margin-top:22px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line-dark);border:1px solid var(--line-dark);margin-top:44px}
 .stat{background:var(--bg-card);padding:26px 24px;display:flex;flex-direction:column;gap:12px}
-.stat.accent{background:var(--accent)}
+.stat.accent{background:var(--accent-fill)}
 .stat .num{font-weight:800;font-size:clamp(2.4rem,4vw,3.2rem);letter-spacing:-.04em;line-height:1;color:#fff}
 .stat .lbl{font-family:var(--label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;color:var(--text-muted)}
 .stat.accent .lbl{color:rgba(255,255,255,.88)}
@@ -95,7 +95,7 @@ ul.dots li::marker{color:var(--accent)}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-light);border:1px solid var(--line-light);margin-top:28px}
 .trio > div{background:var(--paper);padding:22px 20px;min-width:0}
 .trio h3{font-family:var(--label);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;padding-bottom:10px;margin-bottom:10px;position:relative}
-.trio h3::after{content:"";position:absolute;left:0;bottom:0;width:24px;height:3px;background:var(--accent)}
+.trio h3::after{content:"";position:absolute;left:0;bottom:0;width:24px;height:3px;background:var(--accent-fill)}
 .trio p{font-size:.93rem;color:var(--ink-muted)}
 .dark .trio{background:var(--line-dark);border-color:var(--line-dark)}
 .dark .trio > div{background:var(--bg-card)}
@@ -122,7 +122,7 @@ td strong{color:var(--ink)}
 
 /* Buttons + CTA */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--label);font-weight:700;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:15px 24px;border-radius:4px;border:1px solid transparent}
-.btn-primary{background:var(--accent);color:#fff}
+.btn-primary{background:var(--accent-fill);color:#fff}
 .btn-primary:hover{background:var(--accent-lt)}
 .btn-ghost{border-color:var(--line-dark);color:var(--text-primary)}
 .btn-ghost:hover{border-color:var(--accent-lt);color:var(--accent-lt)}
@@ -133,7 +133,7 @@ td strong{color:var(--ink)}
 .contact a{color:var(--accent-lt);text-decoration:none;font-weight:700}
 
 .sources ul{font-size:.88rem;color:var(--ink-muted)}
-footer{background:#0b0a10;border-top:1px solid var(--line-dark);color:#7a7088;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px));font-size:.82rem}
+footer{background:#0b0a10;border-top:1px solid var(--line-dark);color:#9a91a8;padding-block:32px calc(32px + env(safe-area-inset-bottom,0px));font-size:.82rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
 footer .credit{font-family:var(--label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-primary)}
 
@@ -151,8 +151,10 @@ footer .credit{font-family:var(--label);font-weight:700;letter-spacing:.16em;tex
   .table-wrap{overflow:visible}
 }
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <header class="nav">
   <div class="wrap">
@@ -161,7 +163,7 @@ footer .credit{font-family:var(--label);font-weight:700;letter-spacing:.16em;tex
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- COVER -->
 <section class="dark cover">
@@ -383,5 +385,6 @@ footer .credit{font-family:var(--label);font-weight:700;letter-spacing:.16em;tex
   });
 </script>
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

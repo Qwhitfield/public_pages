@@ -28,7 +28,7 @@
     --bg-dark:      #0f0d12;
     --bg-mid:       #16131c;
     --bg-light:     #f2f0eb;
-    --accent:       #8c52ff;
+    --accent:       #9a66ff; --accent-fill: #7a3ce8; --accent-ink: #5f2fd0;
     --accent-lt:    #a370ff;
     --accent-dim:   rgba(140,82,255,0.18);
     --green:        #47c47e;
@@ -64,7 +64,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 0.78rem;
     letter-spacing: 0.14em; text-transform: uppercase;
-    background: var(--accent); color: #fff;
+    background: var(--accent-fill); color: #fff;
     padding: 10px 22px; text-decoration: none;
     transition: background 0.2s;
   }
@@ -101,7 +101,7 @@
   }
   .eyebrow::before {
     content: ''; display: block;
-    width: 24px; height: 1px; background: var(--accent);
+    width: 24px; height: 1px; background: var(--accent-fill);
   }
   .eyebrow-muted {
     display: flex; align-items: center; gap: 10px;
@@ -120,7 +120,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 0.82rem;
     letter-spacing: 0.14em; text-transform: uppercase;
-    background: var(--accent); color: #fff;
+    background: var(--accent-fill); color: #fff;
     padding: 16px 32px; border: none; cursor: pointer;
     text-decoration: none; display: inline-block;
     transition: background 0.2s;
@@ -163,7 +163,7 @@
   .stat-card {
     background: var(--bg-mid); padding: 28px 22px;
   }
-  .stat-card.accent-card { background: var(--accent); }
+  .stat-card.accent-card { background: var(--accent-fill); }
   .stat-card.green-card  { background: var(--bg-mid); border-top: 3px solid var(--green); }
   .sc-num {
     font-size: 2.4rem; font-weight: 800;
@@ -188,7 +188,7 @@
     color: #111;
   }
   .section-light .eyebrow { color: var(--accent); }
-  .section-light .eyebrow::before { background: var(--accent); }
+  .section-light .eyebrow::before { background: var(--accent-fill); }
   .section-light .section-headline { color: #111; }
   .section-light .section-body { color: #444; }
 
@@ -230,7 +230,7 @@
     content: ''; display: block;
     position: absolute; bottom: 0; left: 0;
     width: 0; height: 2px;
-    background: var(--accent);
+    background: var(--accent-fill);
     transition: width 0.3s;
   }
   .topic-card:hover { background: #0f0d12; }
@@ -241,7 +241,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.65rem; font-weight: 700;
     letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 14px;
+    color: var(--accent-ink); margin-bottom: 14px;
     display: block;
   }
   .tc-title {
@@ -292,7 +292,7 @@
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.65rem; font-weight: 700;
     letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--accent); margin-bottom: 12px; display: block;
+    color: var(--accent-ink); margin-bottom: 12px; display: block;
   }
   .q-text {
     font-size: 1rem; font-weight: 600;
@@ -350,7 +350,7 @@
   }
   .cta-section .eyebrow {
     justify-content: center;
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .cta-headline {
     font-size: clamp(2.2rem, 4vw, 3.2rem);
@@ -374,7 +374,7 @@
     color: #333; border-right: 1px solid #ddd;
   }
   .event-detail:last-child { border-right: none; }
-  .event-detail span { display: block; color: var(--accent); font-size: 1.1rem; margin-top: 4px; }
+  .event-detail span { display: block; color: var(--accent-ink); font-size: 1.1rem; margin-top: 4px; }
 
   /* ── Footer ── */
   footer {
@@ -389,8 +389,9 @@
     color: var(--text-primary);
   }
   .footer-logo span { color: var(--accent); }
+  .cohort-teaser-link { display: inline-block; margin-top: 16px; color: var(--accent); text-underline-offset: 4px; }
   .footer-copy {
-    font-size: 0.78rem; color: #555;
+    font-size: 0.78rem; color: #999;
     font-weight: 300;
   }
 
@@ -443,8 +444,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- Nav -->
 <nav>
@@ -459,6 +462,7 @@
 </div>
 
 <!-- Hero -->
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="hero-copy">
     <div class="eyebrow">Free Workshop · Next session: dates announced soon.</div>
@@ -498,8 +502,8 @@
 
 <!-- What we'll cover -->
 <section class="section-light" id="questions">
-  <div class="eyebrow-muted" style="color: var(--accent);">
-    <span style="display:block;width:24px;height:1px;background:var(--accent);"></span>
+  <div class="eyebrow-muted" style="color: var(--accent-ink);">
+    <span style="display:block;width:24px;height:1px;background:var(--accent-fill);"></span>
     What We'll Cover
   </div>
   <h2 class="section-headline" style="color:#111;">Six things your team is probably already wondering about.</h2>
@@ -647,7 +651,7 @@
   </div>
 
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdN9_BipwECNsyzP9tHAvzVWCbnJFTFv5ke1Ty6H-SAbEaD9A/viewform" class="btn-primary" target="_blank" style="font-size:0.9rem;padding:18px 40px;">Join the Waitlist</a>
-  <p style="margin-top:20px;font-size:0.8rem;color:#888;">You'll receive the Google Meet link immediately after registering.</p>
+  <p style="margin-top:20px;font-size:0.8rem;color:#5c5862;">You'll receive the Google Meet link immediately after registering.</p>
 </section>
 
 <!-- Cohort teaser -->
@@ -660,11 +664,14 @@
 </section>
 
 <!-- Footer -->
+</main>
+
 <footer>
   <div class="footer-logo">QAMW <span>Consulting</span></div>
   <div class="footer-copy">quinitaw@qamwconsulting.com &nbsp;·&nbsp; Site by QAMW Consulting</div>
 </footer>
 
 <script src="../js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>
