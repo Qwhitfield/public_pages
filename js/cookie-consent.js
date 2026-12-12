@@ -41,11 +41,11 @@
     '.qamw-cookie a{color:#f4f1ec;text-underline-offset:3px}' +
     '.qamw-cookie-actions{display:flex;gap:10px;flex-wrap:wrap}' +
     '.qamw-cookie button{font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:10px 20px;border-radius:0;transition:background .2s,border-color .2s}' +
-    '.qamw-cookie .qamw-ok{background:#8c52ff;color:#fff;border:1px solid #8c52ff}' +
+    '.qamw-cookie .qamw-ok{background:#7a3ce8;color:#fff;border:1px solid #7a3ce8}' +
     '.qamw-cookie .qamw-ok:hover{background:#7340d4;border-color:#7340d4}' +
     '.qamw-cookie .qamw-no{background:transparent;color:#c9c5cf;border:1px solid #2e2b33}' +
     '.qamw-cookie .qamw-no:hover{border-color:#8c52ff;color:#f4f1ec}' +
-    '.qamw-cookie button:focus-visible{outline:2px solid #8c52ff;outline-offset:2px}' +
+    '.qamw-cookie button:focus-visible{outline:2px solid #9a66ff;outline-offset:2px}' +
     '@keyframes qamwCookieIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}' +
     '@media (max-width:560px){.qamw-cookie{left:12px;right:12px;bottom:12px;max-width:none}}' +
     '@media (prefers-reduced-motion:reduce){.qamw-cookie{animation:none}}';

@@ -59,8 +59,10 @@
   .mini-note { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ink-body); margin-top: 16px; }
   @media (max-width: 960px) { .magnet-grid { grid-template-columns: 1fr; } .mini-wrap { grid-template-columns: 1fr; gap: 36px; } }
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- NAV -->
 <nav>
@@ -76,6 +78,7 @@
 </nav>
 
 <!-- HERO -->
+<main id="main" tabindex="-1">
 <section id="hero">
   <div class="container">
     <div class="hero-eyebrow fade-up">Webinar Registration · Confirmed</div>
@@ -161,6 +164,8 @@
 </section>
 
 <!-- FOOTER -->
+</main>
+
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -256,5 +261,6 @@
 </script>
 
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

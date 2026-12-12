@@ -8,19 +8,19 @@
 <style>
   :root {
     --bg: #F6F4F8; --white: #FDFCFE; --ink: #17141C; --ink-muted: #5F5868;
-    --accent: #8C52FF; --accent-ink: #6A35E0; --line: #E2DDE8;
+    --accent: #9a66ff; --accent-fill: #7a3ce8; --accent-ink: #6A35E0; --line: #E2DDE8;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
   .wrap { max-width: 560px; margin: 0 auto; padding: 48px 20px 40px; text-align: center; }
-  .avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; margin: 0 auto 16px; }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--accent-fill); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; margin: 0 auto 16px; }
   h1 { font-size: 1.5rem; margin: 0 0 6px; letter-spacing: -0.01em; }
   .tagline { color: var(--ink-muted); font-size: 1rem; line-height: 1.5; margin: 0 0 8px; }
   .handle { color: var(--accent-ink); font-weight: 600; font-size: 0.9rem; margin: 0 0 32px; }
   .links { display: flex; flex-direction: column; gap: 12px; text-align: left; }
   a.card { display: block; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; text-decoration: none; color: inherit; }
   a.card:hover, a.card:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
-  a.card.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  a.card.primary { background: var(--accent-fill); border-color: var(--accent); color: #fff; }
   a.card.primary .sub { color: #EFE7FF; }
   .label { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
   .sub { color: var(--ink-muted); font-size: 0.9rem; line-height: 1.45; margin-top: 4px; }
@@ -29,9 +29,11 @@
   .socials a { color: var(--accent-ink); font-weight: 600; text-decoration: none; }
   footer { margin-top: 28px; font-size: 0.8rem; color: var(--ink-muted); }
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#main">Skip to main content</a>
+<main class="wrap" id="main" tabindex="-1">
   <div class="avatar" aria-hidden="true">Q</div>
   <h1>Quinita Whitfield</h1>
   <p class="tagline">Helping busy business owners &amp; nonprofit leaders win their time back with AI and systems — no data team needed.</p>
@@ -66,6 +68,7 @@
   </div>
 
   <footer>QAMW Consulting · Systems Reality Check</footer>
-</div>
+</main>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

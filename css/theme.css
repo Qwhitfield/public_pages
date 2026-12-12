@@ -13,7 +13,7 @@
   --body: #c9c5cf;
   --white: #f4f1ec;
   /* brand */
-  --accent: #8c52ff;
+  --accent: #9a66ff; --accent-fill: #7a3ce8;
   --accent-dim: #7340d4;
   --accent-ink: #5f2fd0;   /* purple for text on light surfaces */
   --accent-soft: rgba(140,82,255,0.12);
@@ -82,7 +82,7 @@ h2 {
 
 /* ── BUTTONS ── */
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font-family: 'DM Sans', sans-serif;
   font-weight: 700;
@@ -131,7 +131,7 @@ h2 {
 
 /* ── SKILL GAP BANNER ── */
 .event-banner {
-  background: var(--accent);
+  background: var(--accent-fill);
   padding: 12px 24px;
   display: flex;
   align-items: center;
@@ -170,7 +170,7 @@ nav {
 .nav-links a:hover { color: var(--white); border-bottom-color: var(--accent); }
 .nav-links a.active { color: var(--white); border-bottom-color: var(--accent); }
 .nav-cta {
-  background: var(--accent); color: #fff; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500;
+  background: var(--accent-fill); color: #fff; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500;
   letter-spacing: 0.04em; text-decoration: none; padding: 11px 20px; white-space: nowrap; transition: background 0.2s;
 }
 .nav-cta:hover { background: var(--accent-dim); }
@@ -188,7 +188,7 @@ nav {
   font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--accent); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; font-weight: 500;
 }
-.hero-eyebrow::after { content: ''; display: block; width: 48px; height: 1px; background: var(--accent); }
+.hero-eyebrow::after { content: ''; display: block; width: 48px; height: 1px; background: var(--accent-fill); }
 h1 {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(64px, 10.5vw, 128px);
@@ -296,7 +296,7 @@ h1 em { font-style: normal; color: var(--accent); display: block; }
 .deliverable-tag {
   display: inline-block;
   font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
-  background: var(--accent); color: #fff;
+  background: var(--accent-fill); color: #fff;
   padding: 4px 10px; letter-spacing: 0.12em; text-transform: uppercase;
   margin-bottom: 14px;
 }
@@ -374,7 +374,7 @@ h1 em { font-style: normal; color: var(--accent); display: block; }
 .tier { padding: 48px 40px 40px; position: relative; text-align: left; display: flex; flex-direction: column; }
 .tier-ribbon {
   position: absolute; top: -14px; left: 40px;
-  background: var(--accent); color: #fff;
+  background: var(--accent-fill); color: #fff;
   font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
   padding: 6px 14px;
 }
@@ -533,7 +533,7 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 
 /* ── BREADCRUMB ── */
 .breadcrumb { border-bottom: 1px solid var(--border); padding: 12px 24px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); }
-.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .breadcrumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ── PAGE HEADER (shared hero treatment) ── */
@@ -545,7 +545,7 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
   font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--accent); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; font-weight: 500;
 }
-.page-kicker::after { content: ''; display: block; width: 48px; height: 1px; background: var(--accent); }
+.page-kicker::after { content: ''; display: block; width: 48px; height: 1px; background: var(--accent-fill); }
 .page-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(56px, 8.5vw, 104px); line-height: 0.92; letter-spacing: 0.01em; color: var(--white); margin-bottom: 32px; }
 .page-title em { font-style: normal; color: var(--accent); }
 .page-deck { font-size: 20px; color: var(--body); max-width: 640px; line-height: 1.6; }
@@ -617,6 +617,8 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 .ds-label { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-weight: 500; }
 .ds-title { font-weight: 700; font-size: 21px; color: var(--white); margin-bottom: 8px; line-height: 1.3; }
 .ds-body { font-size: 16px; color: var(--body); line-height: 1.65; max-width: 680px; }
+.surface-light .ds-label { color: var(--accent-ink); }
+.surface-light .ds-body { color: var(--ink-body); }
 
 /* ── EXPERTISE MATRIX (Systems Integration) ── */
 .expertise-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
@@ -689,7 +691,7 @@ footer { background: var(--black); border-top: 1px solid var(--border); padding:
 .scenario-body { padding: 26px 30px; }
 .scenario-title { font-weight: 700; font-size: 20px; color: var(--white); margin-bottom: 8px; line-height: 1.3; }
 .scenario-desc { font-size: 16px; color: var(--body); line-height: 1.65; }
-.scenario-tag { display: inline-block; margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; }
+.scenario-tag { display: inline-block; margin-top: 14px; font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #b593ff; background: var(--accent-soft); padding: 4px 10px; }
 
 /* ── TOOLS GRID (Tech Support) ── */
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
