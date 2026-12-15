@@ -153,6 +153,7 @@
 }
 </script>
 <link rel="stylesheet" href="/css/a11y.css">
+<link rel="stylesheet" href="/css/site-nav.css">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -166,19 +167,65 @@
   <a href="claude-small-business-skills.html" class="event-banner-link">See Which Ones Fit You →</a>
 </div>
 
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="/index.html">QAMW<span>.</span></a>
-  <ul class="nav-links">
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/systems-workflow-review.html">Systems Audit</a></li>
-    <li><a href="/nonprofit-consulting.html">Nonprofit</a></li>
-    <li><a href="/systems-integration-consulting.html">Systems Integration</a></li>
-    <li><a href="/nonprofit-technical-support.html" class="active">Tech Support</a></li>
-    <li><a href="https://tidycal.com/quinitaw/discovery-call" target="_blank" rel="noopener">Free Discovery Call</a></li>
-  </ul>
-  <a href="/systems-workflow-review.html#price" class="nav-cta">Book Your Audit →</a>
+<!-- SITE NAV: written by tools/update-nav.py; edit the menu there -->
+<nav class="site-nav" aria-label="Main">
+  <div class="sn-bar">
+    <a class="sn-logo" href="/index.html" aria-label="QAMW Consulting home">QAMW<span>.</span></a>
+    <ul class="sn-menu" id="sn-menu">
+      <li class="sn-item has-panel has-wide">
+        <button type="button" class="sn-top is-current" aria-expanded="false" aria-controls="sn-panel-consulting">Consulting<span class="sn-caret" aria-hidden="true"></span></button>
+        <ul class="sn-panel sn-wide" id="sn-panel-consulting">
+          <li><span class="sn-group-label" id="sn-panel-consulting-audits">Audits</span><ul aria-labelledby="sn-panel-consulting-audits">
+            <li><a href="/systems-workflow-review.html">Systems Audit<small>Find where your systems leak time and money</small></a></li>
+            <li><a href="https://tidycal.com/quinitaw/systems-discovery" target="_blank" rel="noopener">Systems Mini Audit<span class="sn-ext"> (opens in a new tab)</span><small>One workflow, one hour, $250</small></a></li>
+            <li><a href="/systems-workflow-review.html#price">Fractional COO<small>Ongoing operations leadership</small></a></li>
+          </ul></li>
+          <li><span class="sn-group-label" id="sn-panel-consulting-services">Services</span><ul aria-labelledby="sn-panel-consulting-services">
+            <li><a href="/data-strategy-consulting.html">Data Strategy &amp; Power BI<small>Dashboards and reporting you can trust</small></a></li>
+            <li><a href="/systems-integration-consulting.html">Systems Integration<small>Make your tools talk to each other</small></a></li>
+            <li><a href="/ai-readiness-consulting.html">AI Readiness Consulting<small>Get your data and team ready for AI</small></a></li>
+            <li><a href="/startup-smb-data-strategy.html">Startup &amp; SMB Data Strategy<small>Right-sized data for growing teams</small></a></li>
+          </ul></li>
+          <li><span class="sn-group-label" id="sn-panel-consulting-nonprofits">Nonprofits</span><ul aria-labelledby="sn-panel-consulting-nonprofits">
+            <li><a href="/nonprofit-consulting.html">Nonprofit Consulting<small>Systems and data for mission-driven teams</small></a></li>
+            <li><a href="/nonprofit-data-systems-consulting.html">Nonprofit Data Systems &amp; AI<small>CRM, reporting and AI readiness</small></a></li>
+            <li><a href="/nonprofit-technical-support.html" aria-current="page">Tech Support Retainers<small>Ongoing help when you need it</small></a></li>
+          </ul></li>
+          <li class="sn-all"><a href="/index.html#consulting">All consulting →</a></li>
+        </ul>
+      </li>
+      <li class="sn-item has-panel">
+        <button type="button" class="sn-top" aria-expanded="false" aria-controls="sn-panel-training">Training<span class="sn-caret" aria-hidden="true"></span></button>
+        <ul class="sn-panel" id="sn-panel-training">
+          <li><a href="/nonprofit-ai-training/cohort-offer.html">Nonprofit AI Training<small>Grant Proposal Agent cohort</small></a></li>
+          <li><a href="/nonprofit-ai-training/workshop-landing.html">AI for Nonprofits Workshop<small>Free live workshop</small></a></li>
+          <li><a href="/running-lean-webinar.html">In-Person Lead Funnel Webinar<small>You Spoke. They Clapped. Now What?</small></a></li>
+          <li><a href="https://tidycal.com/quinitaw/discovery-call" target="_blank" rel="noopener">Custom Team Training<span class="sn-ext"> (opens in a new tab)</span><small>Data literacy and AI for your team</small></a></li>
+          <li><a href="/lunch-and-learn.html">Lunch &amp; Learn Resources<small>Slides and links from past sessions</small></a></li>
+          <li class="sn-all"><a href="/index.html#training">All training →</a></li>
+        </ul>
+      </li>
+      <li class="sn-item has-panel">
+        <button type="button" class="sn-top" aria-expanded="false" aria-controls="sn-panel-resources">Resources<span class="sn-caret" aria-hidden="true"></span></button>
+        <ul class="sn-panel" id="sn-panel-resources">
+          <li><a href="/ai-ready-kit.html">Free Guide: 5 Fixes for AI<small>Make AI actually know your business</small></a></li>
+          <li><a href="/skill-gap-finder.html">Skill Gap Finder<small>Find the Claude skills that fit your work</small></a></li>
+          <li><a href="/systems-gap-checklist.html">Systems Gap Checklist<small>Spot where your systems fall short</small></a></li>
+          <li><a href="/claude-small-business-skills.html">Which Claude Skills Fit You?<small>Guide to Claude for small business</small></a></li>
+          <li><a href="/claude-tech-stack-guide.html">Claude + Your Tech Stack<small>What connects to what</small></a></li>
+          <li><a href="/google-ai-search.html">AI Search Cheatsheet<small>Get found by AI search</small></a></li>
+          <li><a href="https://www.skool.com/ai-clarity-for-nonprofits-1475" target="_blank" rel="noopener">AI Clarity for Nonprofits<span class="sn-ext"> (opens in a new tab)</span><small>Free community</small></a></li>
+          <li class="sn-all"><a href="/index.html#resources">All resources →</a></li>
+        </ul>
+      </li>
+      <li class="sn-item"><a class="sn-top" href="/systems-workflow-review.html">Systems Audit</a></li>
+      <li class="sn-item"><a class="sn-top" href="/about.html">About</a></li>
+    </ul>
+    <!-- SITE NAV CTA --><a href="/systems-workflow-review.html#price" class="sn-cta">Book Your Audit →</a><!-- /SITE NAV CTA -->
+    <button type="button" class="sn-toggle" aria-expanded="false" aria-controls="sn-menu"><span class="sn-bars" aria-hidden="true"></span><span class="sn-toggle-text">Menu</span></button>
+  </div>
 </nav>
+<!-- /SITE NAV -->
 
 <div class="breadcrumb">
   <a href="/index.html">QAMW Consulting</a> &nbsp;/&nbsp; Nonprofit Technical Support
@@ -481,5 +528,6 @@
 
 <script src="js/cookie-consent.js" defer></script>
 <script src="/js/a11y.js" defer></script>
+<script src="/js/site-nav.js" defer></script>
 </body>
 </html>
