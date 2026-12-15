@@ -308,6 +308,46 @@
   .foot-left b{color:var(--paper-text)}
   .foot-disclaimer{font-size:.72rem;color:#5c5568;max-width:520px}
 
+
+  /* ---------- Sign-up popup (systeme.io). Colors match css/theme.css (homepage palette). ---------- */
+  .signup-pop{
+    --sp-bg:#131215;--sp-raised:#1b191f;--sp-border:#2e2b33;--sp-white:#f4f1ec;--sp-body:#c9c5cf;--sp-muted:#9a95a3;
+    --sp-accent:#9a66ff;--sp-fill:#7a3ce8;--sp-fill-hover:#7340d4;--sp-red:#e85c47;
+    width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;
+    padding:0;border:1px solid var(--sp-border);border-top:3px solid var(--sp-fill);border-radius:0;
+    background:var(--sp-bg);color:var(--sp-body);box-shadow:0 30px 80px -20px rgba(0,0,0,.7);
+  }
+  .signup-pop::backdrop{background:rgba(10,10,10,.78)}
+  .signup-pop .sp-inner{padding:30px 28px 24px;position:relative}
+  .signup-pop .sp-close{
+    position:absolute;top:10px;right:10px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+    background:transparent;border:1px solid transparent;color:var(--sp-muted);font-size:1.5rem;line-height:1;cursor:pointer;
+  }
+  .signup-pop .sp-close:hover{color:var(--sp-white);border-color:var(--sp-border)}
+  .signup-pop .sp-kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sp-accent);margin:0 0 10px}
+  .signup-pop h2{color:var(--sp-white);font-size:1.5rem;line-height:1.2;margin:0 44px 10px 0}
+  .signup-pop .sp-lede{font-size:.95rem;line-height:1.6;margin:0 0 20px;color:var(--sp-body)}
+  .signup-pop .f-field{margin:0 0 14px}
+  .signup-pop label{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-white);margin:0 0 6px}
+  .signup-pop label .opt{color:var(--sp-muted);font-weight:500;letter-spacing:.06em;text-transform:none}
+  .signup-pop input{
+    width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 14px;
+    background:var(--sp-raised);color:var(--sp-white);border:1px solid #5a5560;border-radius:0;
+  }
+  .signup-pop input::placeholder{color:var(--sp-muted)}
+  .signup-pop input:focus-visible{outline:2px solid var(--sp-accent);outline-offset:2px;border-color:var(--sp-accent)}
+  .signup-pop input[aria-invalid="true"]{border-color:var(--sp-red)}
+  .signup-pop .sp-error{color:#ff8a78;font-size:.85rem;margin:6px 0 0}
+  .signup-pop .f-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px}
+  .signup-pop .btn{border-radius:0}
+  .signup-pop .btn-primary{background:var(--sp-fill)}
+  .signup-pop .btn-primary:hover{background:var(--sp-fill-hover)}
+  .signup-pop .btn:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
+  .signup-pop .sp-skip{background:none;border:0;padding:10px 4px;font:inherit;font-size:.9rem;color:var(--sp-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .signup-pop .sp-skip:hover{color:var(--sp-white)}
+  .signup-pop .sp-fine{font-size:.8rem;color:var(--sp-muted);margin:16px 0 0;line-height:1.5}
+  .signup-pop .sp-fine a{color:var(--sp-body)}
+  .signup-pop .sp-done h2{margin-right:0}
   @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 </style>
 <link rel="stylesheet" href="/css/a11y.css">
@@ -514,6 +554,47 @@
 
   </main>
 </div>
+
+<!-- SIGN-UP POPUP: opens when someone clicks "Find my skills". Posts to the systeme.io embedded form.
+     Field names (email, surname, first_name) must stay exactly as systeme.io expects. -->
+<dialog class="signup-pop" id="signupPop" aria-labelledby="signupTitle" aria-describedby="signupLede">
+  <div class="sp-inner">
+    <button type="button" class="sp-close" id="signupClose" aria-label="Close and start the quiz">&times;</button>
+    <div id="signupFormWrap">
+      <p class="sp-kicker">Before you start</p>
+      <h2 id="signupTitle">Want the follow-up notes?</h2>
+      <p class="sp-lede" id="signupLede">Add your name and email and Quinita will send short, practical notes on putting Claude to work with the tools you already use. Or skip this; the quiz works either way.</p>
+      <form method="post" action="https://systeme.io/embedded/47433385/subscription" target="signupFrame" id="signupForm" novalidate>
+        <div class="f-field">
+          <label for="sp-first">First name</label>
+          <input type="text" id="sp-first" name="first_name" autocomplete="given-name" placeholder="Jordan" required aria-required="true">
+        </div>
+        <div class="f-field">
+          <label for="sp-last">Last name <span class="opt">(optional)</span></label>
+          <input type="text" id="sp-last" name="surname" autocomplete="family-name" placeholder="Rivera">
+        </div>
+        <div class="f-field">
+          <label for="sp-email">Email</label>
+          <input type="email" id="sp-email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourorg.org" required aria-required="true" aria-describedby="sp-email-err">
+          <p class="sp-error" id="sp-email-err" hidden>Enter an email address like name@example.com.</p>
+        </div>
+        <div class="f-row">
+          <button type="submit" class="btn btn-primary" id="signupSubmit">Subscribe and start →</button>
+          <button type="button" class="sp-skip" id="signupSkip">Skip and start the quiz</button>
+        </div>
+        <p class="sp-fine">No spam; unsubscribe any time. See the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+      </form>
+    </div>
+    <div id="signupDone" class="sp-done" hidden>
+      <p class="sp-kicker">You're on the list</p>
+      <h2 id="signupDoneTitle" tabindex="-1">Thanks; you're all set.</h2>
+      <p class="sp-lede">Watch your inbox for a note from Quinita. Now let's find the skills that fit.</p>
+      <div class="f-row"><button type="button" class="btn btn-primary" id="signupContinue">Start the quiz →</button></div>
+    </div>
+  </div>
+</dialog>
+<!-- The form submits here so people stay on the quiz instead of landing on a systeme.io page. -->
+<iframe name="signupFrame" id="signupFrame" title="Sign-up form response" hidden tabindex="-1"></iframe>
 
 <script>
 (function(){
@@ -846,7 +927,56 @@
   }
 
   /* ---------------- NAV WIRING ---------------- */
-  $("btnStart").addEventListener("click", function(){ showStep("orgtype"); });
+  /* ---------------- SIGN-UP POPUP (systeme.io) ---------------- */
+  var SIGNUP_KEY = "qamw_sgf_signup_seen";
+  var pop = $("signupPop");
+  function popSeen(){ try { return localStorage.getItem(SIGNUP_KEY) === "1"; } catch(e){ return false; } }
+  function markPopSeen(){ try { localStorage.setItem(SIGNUP_KEY, "1"); } catch(e){} }
+  var startAfterPop = false;
+  function closePopAndStart(){
+    markPopSeen();
+    if (pop.open) pop.close();
+  }
+  if (pop && typeof pop.showModal === "function") {
+    pop.addEventListener("close", function(){
+      if (startAfterPop) { startAfterPop = false; showStep("orgtype"); }
+    });
+    $("signupClose").addEventListener("click", closePopAndStart);
+    $("signupSkip").addEventListener("click", closePopAndStart);
+    $("signupContinue").addEventListener("click", closePopAndStart);
+    pop.addEventListener("click", function(e){ if (e.target === pop) closePopAndStart(); });
+    pop.addEventListener("cancel", function(){ markPopSeen(); });
+
+    var form = $("signupForm"), email = $("sp-email"), first = $("sp-first"), err = $("sp-email-err");
+    var submitted = false;
+    form.addEventListener("submit", function(e){
+      var ok = true;
+      [first, email].forEach(function(f){ f.setAttribute("aria-invalid", f.checkValidity() ? "false" : "true"); if(!f.checkValidity()) ok = false; });
+      err.hidden = email.checkValidity();
+      if (!ok) { e.preventDefault(); (first.checkValidity() ? email : first).focus(); return; }
+      submitted = true;
+      $("signupSubmit").disabled = true;
+      $("signupSubmit").textContent = "Sending…";
+    });
+    $("signupFrame").addEventListener("load", function(){
+      if (!submitted) return;
+      submitted = false;
+      markPopSeen();
+      $("signupFormWrap").hidden = true;
+      $("signupDone").hidden = false;
+      $("signupDoneTitle").focus();
+    });
+  }
+
+  $("btnStart").addEventListener("click", function(){
+    if (pop && typeof pop.showModal === "function" && !popSeen()) {
+      startAfterPop = true;
+      pop.showModal();
+      $("sp-first").focus();
+      return;
+    }
+    showStep("orgtype");
+  });
   $("back1").addEventListener("click", function(){ showStep("intro"); });
   $("back2").addEventListener("click", function(){ showStep("orgtype"); });
 
