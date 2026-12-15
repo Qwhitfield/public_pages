@@ -310,9 +310,9 @@
 
 
   /* ---------- Sign-up gate (systeme.io). Colors match css/theme.css (homepage palette). ---------- */
-  .step-gate{
-    background:var(--bg);padding:clamp(40px,8vw,88px) clamp(16px,6vw,44px) 64px;display:flex;justify-content:center;
-  }
+  .signup-pop{padding:0;border:0;background:transparent;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto}
+  .signup-pop::backdrop{background:rgba(10,10,10,.82)}
+  .signup-pop .gate-card{box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
   .gate-card{
     --sp-bg:#131215;--sp-raised:#1b191f;--sp-border:#2e2b33;--sp-white:#f4f1ec;--sp-body:#c9c5cf;--sp-muted:#9a95a3;
     --sp-accent:#9a66ff;--sp-fill:#7a3ce8;--sp-fill-hover:#7340d4;--sp-red:#e85c47;
@@ -378,37 +378,6 @@
             <button class="btn btn-primary" id="btnStart">Find my skills →</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- SIGN-UP GATE: required before the quiz. Posts to the systeme.io embedded form.
-         Field names (email, surname, first_name) must stay exactly as systeme.io expects. -->
-    <section class="step step-gate" id="step-gate" hidden aria-labelledby="gateTitle">
-      <div class="gate-card">
-        <p class="sp-kicker">Before you start</p>
-        <h2 id="gateTitle" tabindex="-1">Start with your name and email</h2>
-        <p class="sp-lede">Add your name and email to start. Three quick questions, and your skill map shows up right here on the page.</p>
-        <form method="post" action="https://systeme.io/embedded/47433385/subscription" target="signupFrame" id="signupForm" novalidate>
-          <div class="f-field">
-            <label for="sp-first">First name</label>
-            <input type="text" id="sp-first" name="first_name" autocomplete="given-name" placeholder="Jordan" required aria-required="true">
-          </div>
-          <div class="f-field">
-            <label for="sp-last">Last name <span class="opt">(optional)</span></label>
-            <input type="text" id="sp-last" name="surname" autocomplete="family-name" placeholder="Rivera">
-          </div>
-          <div class="f-field">
-            <label for="sp-email">Email</label>
-            <input type="email" id="sp-email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourorg.org" required aria-required="true" aria-describedby="sp-email-err">
-            <p class="sp-error" id="sp-email-err" hidden>Enter an email address like name@example.com.</p>
-          </div>
-          <div class="f-row">
-            <button type="submit" class="btn btn-primary" id="signupSubmit">Start the quiz →</button>
-          </div>
-          <p class="sp-fine">No spam; unsubscribe any time. See the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
-        </form>
-        <!-- The form submits here so people stay on the quiz instead of landing on a systeme.io page. -->
-        <iframe name="signupFrame" id="signupFrame" title="Sign-up form response" hidden tabindex="-1"></iframe>
       </div>
     </section>
 
@@ -578,6 +547,37 @@
   </main>
 </div>
 
+
+<!-- SIGN-UP POP-UP: opens when the page loads and must be filled in before using the tool.
+     Posts to the systeme.io embedded form. Field names (email, surname, first_name) must stay exactly as systeme.io expects. -->
+<dialog class="signup-pop" id="signupPop" aria-labelledby="gateTitle">
+      <div class="gate-card">
+        <p class="sp-kicker">Before you start</p>
+        <h2 id="gateTitle" tabindex="-1">Start with your name and email</h2>
+        <p class="sp-lede">Add your name and email to start. Three quick questions, and your skill map shows up right here on the page.</p>
+        <form method="post" action="https://systeme.io/embedded/47433385/subscription" target="signupFrame" id="signupForm" novalidate>
+          <div class="f-field">
+            <label for="sp-first">First name</label>
+            <input type="text" id="sp-first" name="first_name" autocomplete="given-name" placeholder="Jordan" required aria-required="true">
+          </div>
+          <div class="f-field">
+            <label for="sp-last">Last name <span class="opt">(optional)</span></label>
+            <input type="text" id="sp-last" name="surname" autocomplete="family-name" placeholder="Rivera">
+          </div>
+          <div class="f-field">
+            <label for="sp-email">Email</label>
+            <input type="email" id="sp-email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourorg.org" required aria-required="true" aria-describedby="sp-email-err">
+            <p class="sp-error" id="sp-email-err" hidden>Enter an email address like name@example.com.</p>
+          </div>
+          <div class="f-row">
+            <button type="submit" class="btn btn-primary" id="signupSubmit">Find my skills →</button>
+          </div>
+          <p class="sp-fine">No spam; unsubscribe any time. See the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+        </form>
+        <!-- The form submits here so people stay on the quiz instead of landing on a systeme.io page. -->
+        <iframe name="signupFrame" id="signupFrame" title="Sign-up form response" hidden tabindex="-1"></iframe>
+      </div>
+</dialog>
 
 <script>
 (function(){
@@ -809,7 +809,7 @@
   /* ---------------- STATE ---------------- */
 
   var state = { orgType:null, stack:{}, challenges:{} };
-  var STEPS = ["intro","gate","orgtype","stack","challenges","results"];
+  var STEPS = ["intro","orgtype","stack","challenges","results"];
   var stepIndex = 0;
 
   function $(id){ return document.getElementById(id); }
@@ -910,13 +910,16 @@
   }
 
   /* ---------------- NAV WIRING ---------------- */
-  /* ---------------- SIGN-UP GATE (systeme.io) ---------------- */
+  /* ---------------- SIGN-UP POP-UP (systeme.io) ---------------- */
   var SIGNUP_KEY = "qamw_sgf_signed_up";
   function signedUp(){ try { return localStorage.getItem(SIGNUP_KEY) === "1"; } catch(e){ return false; } }
   function markSignedUp(){ try { localStorage.setItem(SIGNUP_KEY, "1"); } catch(e){} }
 
+  var pop = $("signupPop");
   var form = $("signupForm"), email = $("sp-email"), first = $("sp-first"), err = $("sp-email-err");
   var submitted = false;
+  // Required: Escape does not close it.
+  pop.addEventListener("cancel", function(e){ e.preventDefault(); });
   form.addEventListener("submit", function(e){
     var ok = true;
     [first, email].forEach(function(f){ var v = f.checkValidity(); f.setAttribute("aria-invalid", v ? "false" : "true"); if(!v) ok = false; });
@@ -930,15 +933,16 @@
     if (!submitted) return;
     submitted = false;
     markSignedUp();
+    pop.close();
     showStep("orgtype");
   });
+  // Shows on page load unless this browser already signed up.
+  if (!signedUp() && typeof pop.showModal === "function") {
+    pop.showModal();
+    first.focus();
+  }
 
-  // Returning visitors who already signed up on this browser go straight to the quiz.
-  $("btnStart").addEventListener("click", function(){
-    if (signedUp()) { showStep("orgtype"); return; }
-    showStep("gate");
-    $("sp-first").focus();
-  });
+  $("btnStart").addEventListener("click", function(){ showStep("orgtype"); });
   $("back1").addEventListener("click", function(){ showStep("intro"); });
   $("back2").addEventListener("click", function(){ showStep("orgtype"); });
 
