@@ -28,7 +28,7 @@
       --bg-dark:      #0f0d12;
       --bg-mid:       #16131c;
       --bg-light:     #f2f0eb;
-      --accent:       #8c52ff;
+      --accent:       #9a66ff; --accent-fill: #7a3ce8;
       --accent-lt:    #a370ff;
       --accent-dim:   rgba(140,82,255,0.18);
       --green:        #47c47e;
@@ -62,7 +62,7 @@
     }
     nav .logo span { color: var(--accent-lt); }
     nav a.nav-cta {
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--text-primary);
       font-weight: 700;
       font-size: .85rem;
@@ -117,7 +117,7 @@
 
     /* ── BUTTONS ── */
     .btn-primary {
-      background: var(--accent);
+      background: var(--accent-fill);
       color: var(--text-primary);
       font-weight: 700;
       font-size: 1rem;
@@ -240,7 +240,7 @@
     .step-line {
       width: 2px;
       flex: 1;
-      background: var(--accent);
+      background: var(--accent-fill);
       min-height: 40px;
       margin-top: 6px;
       opacity: .25;
@@ -450,8 +450,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- NAV -->
 <nav>
@@ -460,6 +462,7 @@
 </nav>
 
 <!-- HERO -->
+<main id="main" tabindex="-1">
 <section class="hero">
   <div class="badge">Lunch &amp; Learn — Participant Resources</div>
   <h1>Thanks for being in the room.<br><em>Here's your next step.</em></h1>
@@ -634,6 +637,8 @@
 </section>
 
 <!-- FOOTER -->
+</main>
+
 <footer>
   <p style="margin-bottom:8px;">
     <strong>QAMW Consulting</strong> &nbsp;&middot;&nbsp; Quinita Whitfield, Business Operations &amp; Systems Strategist
@@ -648,5 +653,6 @@
 </footer>
 
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

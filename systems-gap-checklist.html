@@ -60,7 +60,7 @@
     --paper:#f4f2f8;
     --panel:#fdfcfe;
     --line-light:#e2ddec;
-    --accent:#8C52FF;
+    --accent:#9a66ff; --accent-fill: #7a3ce8;
     --accent-lt:#A370FF;
     --accent-dim:rgba(140,82,255,.28);
     --accent-onlight:#6B3FD1;
@@ -88,7 +88,7 @@
   [hidden]{display:none!important}
 
   .eyebrow{display:flex;align-items:center;gap:10px;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
-  .eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--accent)}
+  .eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--accent-fill)}
   .eyebrow.on-light{color:var(--accent-onlight)}
   .eyebrow.on-light::before{background:var(--accent-onlight)}
 
@@ -99,7 +99,7 @@
   .brand-sep{color:var(--paper-muted);font-weight:400}
   .progress{display:flex;align-items:center;gap:10px;flex:1;max-width:280px}
   .progress-track{flex:1;height:3px;background:var(--line-dark);border-radius:2px;overflow:hidden}
-  .progress-fill{height:100%;width:0%;background:var(--accent);transition:width .35s ease}
+  .progress-fill{height:100%;width:0%;background:var(--accent-fill);transition:width .35s ease}
   .progress-label{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.1em;color:var(--paper-muted);white-space:nowrap}
 
   .stage{flex:1;display:flex;flex-direction:column}
@@ -172,7 +172,7 @@
   .step-nav-inner{max-width:880px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
   .btn{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;padding:14px 26px;border-radius:4px;border:1px solid transparent;cursor:pointer;transition:opacity .15s,background .15s;text-decoration:none;text-align:center}
   .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary{background:var(--accent-fill);color:#fff}
   .btn-primary:hover{background:var(--accent-lt)}
   .btn-primary:disabled{opacity:.35;cursor:not-allowed}
   .btn-ghost{background:transparent;border-color:var(--line-mid);color:var(--ink-muted)}
@@ -191,7 +191,7 @@
   .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;margin-top:10px}
   @media (max-width:700px){.stat-row{grid-template-columns:1fr}}
   .stat-card{background:var(--bg-card-dark);padding:22px 20px;display:flex;flex-direction:column;gap:4px}
-  .stat-card.accent{background:var(--accent)}
+  .stat-card.accent{background:var(--accent-fill)}
   .stat-card.accent .stat-num,.stat-card.accent .stat-label{color:#fff}
   .stat-num{font-size:2.1rem;font-weight:800;color:var(--accent-lt);letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
   .stat-label{font-size:.85rem;color:var(--paper-muted)}
@@ -231,7 +231,7 @@
   .option-card p{font-size:.95rem}
   .card-tag{align-self:flex-start;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:3px}
   .primary-card{background:var(--panel);color:var(--ink);border:1px solid var(--line-light);border-top:3px solid var(--accent)}
-  .primary-card .card-tag{background:var(--accent);color:#fff}
+  .primary-card .card-tag{background:var(--accent-fill);color:#fff}
   .primary-card p{color:var(--ink-muted)}
   .secondary-card{background:var(--bg-mid);color:var(--paper-text);border:1px solid var(--line-dark)}
   .secondary-card .card-tag{border:1px solid var(--line-dark);color:var(--paper-muted)}
@@ -264,8 +264,10 @@
     .area-card{break-inside:avoid}
   }
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="app">
   <div class="topbar">
@@ -276,7 +278,7 @@
     </div>
   </div>
 
-  <main class="stage">
+  <main id="main" tabindex="-1" class="stage">
 
     <!-- INTRO -->
     <section class="step step-intro" id="step-intro">
@@ -886,5 +888,6 @@
   $("printBtn").addEventListener("click", function(){ window.print(); });
 })();
 </script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

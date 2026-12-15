@@ -198,8 +198,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/theme.css?v=9">
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <!-- NAV -->
 <nav>
@@ -220,6 +222,7 @@
 </div>
 
 <!-- HEADER -->
+<main id="main" tabindex="-1">
 <header class="page-header">
   <div class="container">
     <div class="page-kicker">Seattle · Sammamish · Bellevue · Redmond</div>
@@ -388,6 +391,8 @@
 </section>
 
 <!-- FOOTER -->
+</main>
+
 <footer>
   <div class="container">
     <div class="footer-grid">
@@ -424,5 +429,6 @@
 </footer>
 
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>

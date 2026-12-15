@@ -66,7 +66,7 @@
     --paper:#f4f2f8;
     --panel:#ffffff;
     --line-light:#e2ddec;
-    --accent:#8C52FF;
+    --accent:#9a66ff; --accent-fill: #7a3ce8;
     --accent-lt:#A370FF;
     --accent-dim:rgba(140,82,255,.28);
     --accent-onlight:#6B3FD1;
@@ -101,7 +101,7 @@
     font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
     color:var(--accent);
   }
-  .eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--accent)}
+  .eyebrow::before{content:'';display:block;width:22px;height:1px;background:var(--accent-fill)}
   .eyebrow.on-light{color:var(--accent-onlight)}
   .eyebrow.on-light::before{background:var(--accent-onlight)}
 
@@ -117,7 +117,7 @@
   .brand-sep{color:var(--paper-muted);font-weight:400}
   .progress{display:flex;align-items:center;gap:10px;flex:1;max-width:280px}
   .progress-track{flex:1;height:3px;background:var(--line-dark);border-radius:2px;overflow:hidden}
-  .progress-fill{height:100%;width:0%;background:var(--accent);transition:width .35s ease}
+  .progress-fill{height:100%;width:0%;background:var(--accent-fill);transition:width .35s ease}
   .progress-label{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:.1em;color:var(--paper-muted);white-space:nowrap}
 
   .stage{flex:1;display:flex;flex-direction:column}
@@ -197,7 +197,7 @@
     padding:14px 26px;border-radius:4px;border:1px solid transparent;cursor:pointer;transition:opacity .15s, background .15s;
   }
   .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary{background:var(--accent-fill);color:#fff}
   .btn-primary:hover{background:var(--accent-lt)}
   .btn-primary:disabled{opacity:.35;cursor:not-allowed}
   .btn-ghost{background:transparent;border-color:var(--line-mid);color:var(--ink-muted)}
@@ -250,7 +250,7 @@
   .skill-name{font-size:1.05rem;font-weight:700;letter-spacing:-0.01em}
   .new-badge{
     font-family:'Barlow Condensed',sans-serif;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;
-    background:var(--accent);color:#fff;padding:3px 8px;border-radius:3px;white-space:nowrap;font-weight:700;
+    background:var(--accent-fill);color:#fff;padding:3px 8px;border-radius:3px;white-space:nowrap;font-weight:700;
   }
   .skill-tag{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-onlight)}
   .skill-desc{font-size:.88rem;color:var(--ink-muted);line-height:1.5}
@@ -282,7 +282,7 @@
     padding:5px 10px;border-radius:3px;
   }
   .primary-card{background:var(--panel);color:var(--ink);border:2px solid var(--accent);box-shadow:0 18px 50px -20px rgba(140,82,255,.55)}
-  .primary-card .card-tag{background:var(--accent);color:#fff}
+  .primary-card .card-tag{background:var(--accent-fill);color:#fff}
   .primary-card p{color:var(--ink-muted)}
   .secondary-card{background:var(--bg-mid);color:var(--paper-text);border:1px solid var(--line-dark)}
   .secondary-card .card-tag{border:1px solid var(--line-dark);color:var(--paper-muted)}
@@ -308,10 +308,44 @@
   .foot-left b{color:var(--paper-text)}
   .foot-disclaimer{font-size:.72rem;color:#5c5568;max-width:520px}
 
+
+  /* ---------- Sign-up gate (systeme.io). Colors match css/theme.css (homepage palette). ---------- */
+  .step-gate{
+    background:var(--bg);padding:clamp(40px,8vw,88px) clamp(16px,6vw,44px) 64px;display:flex;justify-content:center;
+  }
+  .gate-card{
+    --sp-bg:#131215;--sp-raised:#1b191f;--sp-border:#2e2b33;--sp-white:#f4f1ec;--sp-body:#c9c5cf;--sp-muted:#9a95a3;
+    --sp-accent:#9a66ff;--sp-fill:#7a3ce8;--sp-fill-hover:#7340d4;--sp-red:#e85c47;
+    width:100%;max-width:480px;padding:32px 28px 26px;
+    background:var(--sp-bg);color:var(--sp-body);border:1px solid var(--sp-border);border-top:3px solid var(--sp-fill);
+  }
+  .gate-card .sp-kicker{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sp-accent);margin:0 0 10px}
+  .gate-card h2{color:var(--sp-white);font-size:1.6rem;line-height:1.2;margin:0 0 10px}
+  .gate-card .sp-lede{font-size:.95rem;line-height:1.6;margin:0 0 22px;color:var(--sp-body)}
+  .gate-card .f-field{margin:0 0 14px}
+  .gate-card label{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sp-white);margin:0 0 6px}
+  .gate-card label .opt{color:var(--sp-muted);font-weight:500;letter-spacing:.06em;text-transform:none}
+  .gate-card input{
+    width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px 14px;
+    background:var(--sp-raised);color:var(--sp-white);border:1px solid #5a5560;border-radius:0;
+  }
+  .gate-card input::placeholder{color:var(--sp-muted)}
+  .gate-card input:focus-visible{outline:2px solid var(--sp-accent);outline-offset:2px;border-color:var(--sp-accent)}
+  .gate-card input[aria-invalid="true"]{border-color:var(--sp-red)}
+  .gate-card .sp-error{color:#ff8a78;font-size:.85rem;margin:6px 0 0}
+  .gate-card .f-row{margin-top:22px}
+  .gate-card .btn{border-radius:0;width:100%}
+  .gate-card .btn-primary{background:var(--sp-fill)}
+  .gate-card .btn-primary:hover{background:var(--sp-fill-hover)}
+  .gate-card .btn:focus-visible{outline:2px solid var(--sp-accent);outline-offset:3px}
+  .gate-card .sp-fine{font-size:.8rem;color:var(--sp-muted);margin:16px 0 0;line-height:1.5}
+  .gate-card .sp-fine a{color:var(--sp-body)}
   @media (prefers-reduced-motion:reduce){.progress-fill{transition:none}}
 </style>
+<link rel="stylesheet" href="/css/a11y.css">
 </head>
 <body>
+<a class="skip-link" href="#stage">Skip to main content</a>
 
 <div class="app">
   <div class="topbar">
@@ -344,6 +378,37 @@
             <button class="btn btn-primary" id="btnStart">Find my skills →</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- SIGN-UP GATE: required before the quiz. Posts to the systeme.io embedded form.
+         Field names (email, surname, first_name) must stay exactly as systeme.io expects. -->
+    <section class="step step-gate" id="step-gate" hidden aria-labelledby="gateTitle">
+      <div class="gate-card">
+        <p class="sp-kicker">Before you start</p>
+        <h2 id="gateTitle" tabindex="-1">Start with your name and email</h2>
+        <p class="sp-lede">Add your name and email to start. Three quick questions, and your skill map shows up right here on the page.</p>
+        <form method="post" action="https://systeme.io/embedded/47433385/subscription" target="signupFrame" id="signupForm" novalidate>
+          <div class="f-field">
+            <label for="sp-first">First name</label>
+            <input type="text" id="sp-first" name="first_name" autocomplete="given-name" placeholder="Jordan" required aria-required="true">
+          </div>
+          <div class="f-field">
+            <label for="sp-last">Last name <span class="opt">(optional)</span></label>
+            <input type="text" id="sp-last" name="surname" autocomplete="family-name" placeholder="Rivera">
+          </div>
+          <div class="f-field">
+            <label for="sp-email">Email</label>
+            <input type="email" id="sp-email" name="email" autocomplete="email" inputmode="email" placeholder="you@yourorg.org" required aria-required="true" aria-describedby="sp-email-err">
+            <p class="sp-error" id="sp-email-err" hidden>Enter an email address like name@example.com.</p>
+          </div>
+          <div class="f-row">
+            <button type="submit" class="btn btn-primary" id="signupSubmit">Start the quiz →</button>
+          </div>
+          <p class="sp-fine">No spam; unsubscribe any time. See the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>
+        </form>
+        <!-- The form submits here so people stay on the quiz instead of landing on a systeme.io page. -->
+        <iframe name="signupFrame" id="signupFrame" title="Sign-up form response" hidden tabindex="-1"></iframe>
       </div>
     </section>
 
@@ -512,6 +577,7 @@
 
   </main>
 </div>
+
 
 <script>
 (function(){
@@ -743,7 +809,7 @@
   /* ---------------- STATE ---------------- */
 
   var state = { orgType:null, stack:{}, challenges:{} };
-  var STEPS = ["intro","orgtype","stack","challenges","results"];
+  var STEPS = ["intro","gate","orgtype","stack","challenges","results"];
   var stepIndex = 0;
 
   function $(id){ return document.getElementById(id); }
@@ -844,7 +910,35 @@
   }
 
   /* ---------------- NAV WIRING ---------------- */
-  $("btnStart").addEventListener("click", function(){ showStep("orgtype"); });
+  /* ---------------- SIGN-UP GATE (systeme.io) ---------------- */
+  var SIGNUP_KEY = "qamw_sgf_signed_up";
+  function signedUp(){ try { return localStorage.getItem(SIGNUP_KEY) === "1"; } catch(e){ return false; } }
+  function markSignedUp(){ try { localStorage.setItem(SIGNUP_KEY, "1"); } catch(e){} }
+
+  var form = $("signupForm"), email = $("sp-email"), first = $("sp-first"), err = $("sp-email-err");
+  var submitted = false;
+  form.addEventListener("submit", function(e){
+    var ok = true;
+    [first, email].forEach(function(f){ var v = f.checkValidity(); f.setAttribute("aria-invalid", v ? "false" : "true"); if(!v) ok = false; });
+    err.hidden = email.checkValidity();
+    if (!ok) { e.preventDefault(); (first.checkValidity() ? email : first).focus(); return; }
+    submitted = true;
+    $("signupSubmit").disabled = true;
+    $("signupSubmit").textContent = "Sending…";
+  });
+  $("signupFrame").addEventListener("load", function(){
+    if (!submitted) return;
+    submitted = false;
+    markSignedUp();
+    showStep("orgtype");
+  });
+
+  // Returning visitors who already signed up on this browser go straight to the quiz.
+  $("btnStart").addEventListener("click", function(){
+    if (signedUp()) { showStep("orgtype"); return; }
+    showStep("gate");
+    $("sp-first").focus();
+  });
   $("back1").addEventListener("click", function(){ showStep("intro"); });
   $("back2").addEventListener("click", function(){ showStep("orgtype"); });
 
@@ -1087,5 +1181,6 @@
 })();
 </script>
 <script src="js/cookie-consent.js" defer></script>
+<script src="/js/a11y.js" defer></script>
 </body>
 </html>
