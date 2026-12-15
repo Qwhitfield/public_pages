@@ -10,17 +10,19 @@ menu and every page updates the same way:
 A page that does not have the markers yet gets them the first time, replacing
 its old <nav>, header bar or logo strip.
 """
-import html, os, re, sys
+import datetime, html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CALL = "https://tidycal.com/quinitaw/discovery-call"
 
-# (label, href, short description). A label starting with "#" is a group heading.
+# (label, href, short description[, ends]). A label starting with "#" is a group heading.
+# "ends" (ISO date-time) hides a limited-time item: js/site-nav.js removes it in the browser after
+# that moment, and this script leaves it out entirely once the date has passed.
 MENU = [
     ("Consulting", "/index.html#consulting", True, [
         ("#Audits", None, None),
         ("Systems Audit", "/systems-workflow-review.html", "Find where your systems leak time and money"),
-        ("Systems Mini Audit", "https://tidycal.com/quinitaw/systems-discovery", "One workflow, one hour, $250"),
+        ("Systems Mini Audit", "https://tidycal.com/quinitaw/systems-discovery", "One workflow, one hour, $250", "2026-12-31T23:59:59-08:00"),
         ("Fractional COO", "/systems-workflow-review.html#price", "Ongoing operations leadership"),
         ("#Services", None, None),
         ("Data Strategy &amp; Power BI", "/data-strategy-consulting.html", "Dashboards and reporting you can trust"),
@@ -35,7 +37,8 @@ MENU = [
     ("Training", "/index.html#training", False, [
         ("Nonprofit AI Training", "/nonprofit-ai-training/cohort-offer.html", "Grant Proposal Agent cohort"),
         ("AI for Nonprofits Workshop", "/nonprofit-ai-training/workshop-landing.html", "Free live workshop"),
-        ("In-Person Lead Funnel Webinar", "/running-lean-webinar.html", "You Spoke. They Clapped. Now What?"),
+        ("Power BI Training", "/data-strategy-consulting.html", "Dashboards your team can run themselves"),
+        ("In-Person Lead Funnel Webinar", "/running-lean-webinar.html", "Free recording: You Spoke. They Clapped."),
         ("Custom Team Training", CALL, "Data literacy and AI for your team"),
         ("Lunch &amp; Learn Resources", "/lunch-and-learn.html", "Slides and links from past sessions"),
     ]),
@@ -87,6 +90,18 @@ def same(href, page):
     return "#" not in href and path.lstrip("/") == page
 
 
+def expired(entry):
+    if len(entry) < 4:
+        return False
+    return datetime.datetime.now(datetime.timezone.utc) > datetime.datetime.fromisoformat(entry[3])
+
+
+def li(entry, page, indent):
+    label, href, desc = entry[:3]
+    ends = f' data-ends="{entry[3]}"' if len(entry) > 3 else ""
+    return f"{indent}<li{ends}>{link(label, href, desc, page)}</li>"
+
+
 def link(label, href, desc, page):
     attrs = f'href="{href}"'
     if is_ext(href):
@@ -104,27 +119,28 @@ def build(page, cta, static):
            '    <ul class="sn-menu" id="sn-menu">']
     for i, (label, all_href, wide, entries) in enumerate(MENU):
         pid = f"sn-panel-{label.lower()}"
-        current = any(h and same(h, page) for _, h, _ in entries)
+        entries = [e for e in entries if not expired(e)]
+        current = any(e[1] and same(e[1], page) for e in entries)
         cls = "sn-top is-current" if current else "sn-top"
         out.append(f'      <li class="sn-item has-panel{" has-wide" if wide else ""}">')
         out.append(f'        <button type="button" class="{cls}" aria-expanded="false" aria-controls="{pid}">{label}<span class="sn-caret" aria-hidden="true"></span></button>')
         out.append(f'        <ul class="sn-panel{" sn-wide" if wide else ""}" id="{pid}">')
         if wide:
             groups, cur = [], None
-            for l, h, d in entries:
-                if l.startswith("#"):
-                    cur = [l[1:], []]; groups.append(cur)
+            for e in entries:
+                if e[0].startswith("#"):
+                    cur = [e[0][1:], []]; groups.append(cur)
                 else:
-                    cur[1].append((l, h, d))
+                    cur[1].append(e)
             for name, links in groups:
                 gid = f"{pid}-{name.lower()}"
                 out.append(f'          <li><span class="sn-group-label" id="{gid}">{name}</span><ul aria-labelledby="{gid}">')
-                for l, h, d in links:
-                    out.append(f"            <li>{link(l, h, d, page)}</li>")
+                for e in links:
+                    out.append(li(e, page, "            "))
                 out.append("          </ul></li>")
         else:
-            for l, h, d in entries:
-                out.append(f"          <li>{link(l, h, d, page)}</li>")
+            for e in entries:
+                out.append(li(e, page, "          "))
         out.append(f'          <li class="sn-all"><a href="{all_href}">All {label.lower()} →</a></li>')
         out.append("        </ul>")
         out.append("      </li>")

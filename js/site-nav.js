@@ -5,6 +5,12 @@
   if (!nav) return;
   document.documentElement.classList.add('sn-js');
 
+  // limited-time items (data-ends) disappear once their date has passed
+  Array.prototype.forEach.call(nav.querySelectorAll('[data-ends]'), function (el) {
+    var t = Date.parse(el.getAttribute('data-ends'));
+    if (!isNaN(t) && Date.now() > t) el.parentNode.removeChild(el);
+  });
+
   var toggle = nav.querySelector('.sn-toggle');
   var items = Array.prototype.slice.call(nav.querySelectorAll('.sn-item.has-panel'));
   var phone = window.matchMedia('(max-width: 960px)');

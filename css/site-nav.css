@@ -98,7 +98,8 @@ nav.site-nav.is-open .sn-bars { background: transparent; }
 nav.site-nav.is-open .sn-bars::before { top: 0; transform: rotate(45deg); }
 nav.site-nav.is-open .sn-bars::after { top: 0; transform: rotate(-45deg); }
 
-nav.site-nav .sn-ext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* screen-reader-only note, e.g. "(opens in a new tab)"; used outside the nav too */
+.sn-ext { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* without JavaScript, open dropdowns on hover or keyboard focus */
 html:not(.sn-js) nav.site-nav .sn-item:hover > .sn-panel,
