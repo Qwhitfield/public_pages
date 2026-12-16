@@ -33,7 +33,7 @@
 - Systems integration consulting (tech stack audits, connecting disconnected tools)
 - Nonprofit data systems consulting (donor data, grant reporting, AI readiness)
 - Data strategy for startups and SMBs, including fractional data strategist work
-- Nonprofit consulting
+- Nonprofit consulting in Seattle (operations side: donor CRM, program data, grant and impact reporting)
 - Nonprofit technical support
 - Nonprofit Claude (AI) training: workshop and cohort program
 
@@ -65,7 +65,7 @@ Based in Seattle, Washington. Remote for organizations across the U.S. and North
 - Nonprofit Data Systems Consulting: https://www.qamwconsulting.com/nonprofit-data-systems-consulting.html
 - Data Strategy for Startups & SMBs: https://www.qamwconsulting.com/startup-smb-data-strategy.html
 - Seattle & Eastside IT and Data Consulting: https://www.qamwconsulting.com/seattle-eastside-it-data-consulting.html
-- Nonprofit Consulting: https://www.qamwconsulting.com/nonprofit-consulting.html
+- Nonprofit Consulting in Seattle: https://www.qamwconsulting.com/nonprofit-consulting.html
 - Nonprofit Technical Support: https://www.qamwconsulting.com/nonprofit-technical-support.html
 - Nonprofit Claude Workshop: https://www.qamwconsulting.com/nonprofit-ai-training/workshop-landing.html
 - Nonprofit AI Cohort: https://www.qamwconsulting.com/nonprofit-ai-training/cohort-offer.html
